@@ -13,17 +13,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=Outfit:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+.hero{position:relative;overflow:hidden}
+.hero-sky{position:absolute;left:0;right:0;bottom:0;height:70%;background:url(images/dubai-skyline.svg) center bottom/cover no-repeat;opacity:.6;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 62%,transparent 100%)}
+.hero .hero-in{position:relative;z-index:1}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="465" y1="540" x2="650" y2="610"><stop offset="0" stop-color="#5b50d8"/><stop offset=".5" stop-color="#ee6fa8"/><stop offset="1" stop-color="#ff9b6a"/></linearGradient><linearGradient id="gd"><stop offset="0" stop-color="#ff7aa2"/><stop offset="1" stop-color="#ff9a62"/></linearGradient></defs></svg>
 <header class="nav">
   <a class="logo" href="#top" aria-label="Divya, Product Designer"><svg id="lgm" viewBox="455 290 350 380" aria-hidden="true"></svg></a>
   <nav><a href="#about">About</a><a href="#work">Work</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#skillsec">Skills</a><a href="#contact">Contact</a></nav>
-  <div class="sw" id="sw" role="group" aria-label="Colour theme"><button data-t="dark" aria-label="Dark blue theme" title="Dark blue"></button><button data-t="light" aria-label="Light blue theme" title="Light blue"></button><button data-t="gold" aria-label="Red and gold theme" title="Red and gold"></button></div>
+  <div class="sw" id="sw" role="group" aria-label="Colour theme"><button data-t="dark" aria-label="Dark purple theme" title="Dark purple"></button><button data-t="teal" aria-label="Teal theme" title="Teal"></button></div>
   <a class="btn solid" data-li href="https://www.linkedin.com/in/divusathya">LinkedIn and resume</a>
 </header>
 
 <section class="hero" id="top">
+  <div class="hero-sky" aria-hidden="true"></div>
   <canvas id="fleet" aria-hidden="true"></canvas>
   <div class="wrap hero-in"><div class="hg">
     <div class="hl">
@@ -84,16 +90,68 @@
 
 <section class="sec band" id="case">
   <div class="wrap">
-    <h2>Case study: Smart Drive Testing System (STS)</h2>
-    <p class="sub">A co-pilot for Dubai RTA road-test examiners. Computer vision and sensor fusion flag driving errors, the examiner keeps final authority, and every test leaves an audit trail. My role: UI/UX design and front-end delivery. Pick a phase to see my steps.</p>
-    <p><button class="btn solid" id="cs-open">Read the project overview and process</button></p>
-    <div class="case">
-      <div class="line" id="line" role="tablist"></div>
-      <div class="panel">
-        <img src="images/img-05.png" alt="STS login screen">
-        <div id="stage" aria-live="polite"></div>
+    <h2>Case studies</h2>
+    <p class="sub">Two enterprise web platforms I designed for government clients. Open a case study to see the full process, screens and outcomes.</p>
+    <div class="cl-grid">
+      <article class="cl-card">
+        <img src="images/asateel-login.png" alt="Asateel login screen: Abu Dhabi commercial vehicle compliance platform" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:12px;margin-bottom:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28);display:block">
+        <small>Integrated Transport Centre, Abu Dhabi</small>
+        <h4>Asateel: Commercial Vehicle Compliance Platform</h4>
+        <p>Abu Dhabi's compliance platform for freight, passenger bus and school bus operators: secure login and registration, rules and regulations, user guide, fine payment, and Arabic and English.</p>
+        <div class="cl-act"><a class="btn solid" href="https://divusathya.github.io/MyPortfolio/Asateel/" target="_blank" rel="noopener noreferrer">View case study</a></div>
+      </article>
+      <article class="cl-card">
+        <img src="images/smart-inspection-dashboard.png" alt="Smart Inspection Vehicle (SIV) dashboard for RTA Dubai" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:12px;margin-bottom:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28);display:block">
+        <small>RTA Dubai</small>
+        <h4>Smart Inspection Vehicle (SIV)</h4>
+        <p>AI-powered inspection solution developed for Dubai's Roads and Transport Authority (RTA) to modernize and automate inspection activities across multiple departments.</p>
+        <div class="cl-act"><a class="btn solid" href="https://divusathya.github.io/MyPortfolio/SmartInspection-RTA/" target="_blank" rel="noopener noreferrer">View case study</a></div>
+      </article>
+    </div>
+    <h3 class="cl-h" style="margin-top:48px">My web application design process</h3>
+    <p class="sub">The six phases I follow on every enterprise web application. Pick a phase to see my steps.</p>
+    <button class="btn solid" id="cs-open" hidden>Overview</button>
+    <div class="case" hidden><div class="line" id="line"></div><div class="panel"><div id="stage"></div></div></div>
+    <div class="wp" id="wp">
+      <div class="wp-line" id="wp-line" role="tablist"></div>
+      <div class="wp-panel">
+        <img id="wp-img" src="images/process-discover.svg" alt="Discover phase illustration">
+        <div class="wp-body"><div class="wp-head"><h3 id="wp-title"></h3><small id="wp-count"></small></div><div class="wp-cards" id="wp-cards" aria-live="polite"></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec wm-full" id="websites">
+  <style>
+  .wm-full{width:100%;max-width:none;padding-left:clamp(16px,4vw,64px);padding-right:clamp(16px,4vw,64px)}
+  .wm-full .sub{max-width:none}
+  .wm-meta{margin:4px 0 32px;font-size:14px;opacity:.75;letter-spacing:.02em}
+  .wm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+  .wm-i{margin:0}
+  .wm-i img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.18)}
+  .wm-i figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+  .wm-i figcaption span{font-size:12px;opacity:.65;white-space:nowrap}
+  @media(min-width:1280px){.wm-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:900px){.wm-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.wm-grid{grid-template-columns:1fr}}
+  </style>
+  <h2>Website design &amp; development</h2>
+  <p class="sub">Dimand Design &amp; Advertising, Dubai, 2014 to 2016. Websites designed and built for clients across fashion, events, healthcare, construction, transport and more.</p>
+  <p class="wm-meta">PHP &middot; WordPress &middot; HTML &middot; JavaScript</p>
+  <div class="wm-grid">
+    <figure class="wm-i"><img src="images/sites/dimand.jpg" alt="Dimand Design &amp; Advertising website homepage" loading="lazy"><figcaption><b>Dimand Design &amp; Advertising</b><span>Agency website</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/sak-jewellery.jpg" alt="SAK Fashion &amp; Jewellery website homepage" loading="lazy"><figcaption><b>SAK Fashion &amp; Jewellery</b><span>E-commerce</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/a2z-events.jpg" alt="A2Z Events website homepage" loading="lazy"><figcaption><b>A2Z Events</b><span>Events</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/hair-fiesta.jpg" alt="Hair Fiesta website homepage" loading="lazy"><figcaption><b>Hair Fiesta</b><span>Salon</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/smart-artwork-design.jpg" alt="Smart Artwork Design website homepage" loading="lazy"><figcaption><b>Smart Artwork Design</b><span>Events &amp; exhibitions</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/prime-global-investment.jpg" alt="Prime Global Investment website homepage" loading="lazy"><figcaption><b>Prime Global Investment</b><span>Corporate</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/royal-eco.jpg" alt="Royal Eco Environment website homepage" loading="lazy"><figcaption><b>Royal Eco Environment</b><span>Environmental</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/dokitchen.jpg" alt="DoKitchen website homepage" loading="lazy"><figcaption><b>DoKitchen</b><span>Interiors</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/rubicon.jpg" alt="Rubicon website homepage" loading="lazy"><figcaption><b>Rubicon</b><span>Entertainment</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/jules-quirante.jpg" alt="Jules Quirante Couture website homepage" loading="lazy"><figcaption><b>Jules Quirante Couture</b><span>Fashion</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/maverick.jpg" alt="Maverick School Transport website homepage" loading="lazy"><figcaption><b>Maverick School Transport</b><span>Transportation</span></figcaption></figure>
+    <figure class="wm-i"><img src="images/sites/royal-capital.jpg" alt="Royal Capital Healthcare website homepage" loading="lazy"><figcaption><b>Royal Capital Healthcare</b><span>Healthcare</span></figcaption></figure>
   </div>
 </section>
 
@@ -185,6 +243,56 @@
   </div>
 </div>
 <script src="script.js"></script>
+<script>
+(function(){try{var d=document.documentElement;["theme","portfolio-theme","t"].forEach(function(k){var v=localStorage.getItem(k);if(v==="light"||v==="gold")localStorage.removeItem(k)});if(!/^(dark|teal)$/.test(d.getAttribute("data-theme")))d.setAttribute("data-theme","dark")}catch(e){}})();
+</script>
+<style>
+.wp{margin-top:28px}
+.wp-line{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:26px}
+.wp-line:before{content:"";position:absolute;top:20px;left:8.33%;right:8.33%;height:4px;border-radius:4px;background:var(--line)}
+.wp-s{position:relative;background:none;border:0;color:var(--mu);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;transition:color .25s}
+.wp-s i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--bg2);border:4px solid var(--line);color:var(--mu);transition:.25s}
+.wp-s span{font-size:14px;font-weight:600}
+.wp-s:hover{color:var(--tx)}
+.wp-s.on{color:var(--tx)}
+.wp-s.on i{background:var(--grad);border-color:color-mix(in srgb,var(--tx) 25%,transparent);color:var(--gt);box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 28%,transparent);transform:scale(1.05)}
+.wp-panel{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:32px;padding:26px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 18%,var(--card)),var(--card))}
+.wp-panel img{width:100%;border-radius:16px;display:block;align-self:start}
+.wp-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.wp-head h3{margin:0;font-size:clamp(28px,3.4vw,40px);color:var(--tx)}
+.wp-head small{color:var(--ac);font-size:13px}
+.wp-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wp-c{display:flex;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.wp-c b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--gt);background:var(--grad)}
+.wp-c h4{margin:0 0 4px;font-size:15px;color:var(--tx)}
+.wp-c p{margin:0;font-size:13px;line-height:1.5;color:var(--mu)}
+@media(max-width:800px){.wp-panel{grid-template-columns:1fr}.wp-cards{grid-template-columns:1fr}.wp-s span{font-size:11px}}
+</style>
+<script>
+(function(){
+var P=[
+["discover","Discover",[["Requirements","Captured business goals, user needs, constraints and compliance rules with stakeholders."],["Business &amp; User Analysis","Mapped each user group, their tasks and what they must see on screen."],["UX Research","Interviews, workflow observation and an audit of the existing system."]]],
+["plan","Plan",[["Information Architecture","Structured modules, navigation and content into a clear sitemap."],["User Flows","Mapped key journeys, decision points and edge cases end to end."],["Wireframes","Low-fidelity layouts to agree structure before visual design."]]],
+["validate","Validate",[["Interactive Prototype","Clickable prototype of the core flows for early feedback."],["Usability Testing","Tested with real users and fixed friction before build."],["Stakeholder Review","Aligned scope, priorities and sign-off with the client team."]]],
+["design","Design",[["Design System","Reusable components, tokens and patterns for consistency at scale."],["High-Fidelity UI","Polished screens in Figma and Adobe XD in the client brand."],["Accessible &amp; Responsive","Layouts that work across desktop, tablet and mobile, with accessible contrast."]]],
+["deliver","Deliver",[["Developer Handoff","Annotated specs, assets and component documentation."],["Front-End Build","HTML5, CSS3, JavaScript and React implementation of the approved UI."],["Design QA","Checked the build against the design before every release."]]],
+["improve","Improve",[["Feedback &amp; Analytics","Collected user feedback and usage data after release."],["Iterate","Prioritised fixes and refinements in regular releases."],["Scale the System","Extended the design system across new modules and products."]]]];
+var line=document.getElementById("wp-line"),cards=document.getElementById("wp-cards"),img=document.getElementById("wp-img"),tt=document.getElementById("wp-title"),ct=document.getElementById("wp-count");
+if(!line)return;
+var cur=0;function sfx(){return document.documentElement.getAttribute("data-theme")==="teal"?"-teal":""}
+function show(i){
+ cur=i;var p=P[i];
+ [].forEach.call(line.children,function(b,j){b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});
+ img.src="images/process-"+p[0]+sfx()+".svg";img.alt=p[1]+" phase illustration";
+ tt.textContent=p[1];ct.textContent=p[2].length+" steps";
+ cards.innerHTML=p[2].map(function(s,k){return'<div class="wp-c"><b>0'+(k+1)+'</b><div><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div></div>'}).join("");
+}
+P.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="wp-s";b.setAttribute("role","tab");b.innerHTML="<i>"+(i+1)+"</i><span>"+p[1]+"</span>";b.addEventListener("click",function(){show(i)});line.appendChild(b)});
+show(0);
+new MutationObserver(function(){show(cur)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
+</script>
+
 <script>
 (function(){
 var m=document.getElementById("cl-modal"),f=document.getElementById("cl-frame"),t=document.getElementById("cl-title"),last;

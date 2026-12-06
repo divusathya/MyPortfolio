@@ -1,6 +1,4 @@
 :root{--bg:#14003d;--bg2:#2a0a7a;--card:#2a0f6b;--line:#4d2aa8;--tx:#f7f2ff;--mu:#bfaeee;--ac:#ff6fb5;--ac2:#8b3dff;--on:#fff;--glow:rgba(255,111,181,.5)}
-[data-theme=gold]{--bg:#150608;--bg2:#241014;--card:#2e151a;--line:#583037;--tx:#fbf3e4;--mu:#cdaf92;--ac:#e6b450;--ac2:#c8102e;--on:#1a0709;--glow:rgba(230,180,80,.42)}
-[data-theme=light]{--bg:#f3f9ff;--bg2:#e3f1ff;--card:#fff;--line:#bcdcf7;--tx:#0a1f44;--mu:#48658f;--ac:#0b5fd9;--ac2:#35b6ff;--on:#fff;--glow:rgba(11,95,217,.35)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--tx);font:400 14px/1.6 Figtree,system-ui,sans-serif;transition:background .4s,color .4s}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.03em}
@@ -99,8 +97,7 @@ h2{font-size:clamp(30px,5vw,52px);font-weight:800}.sub{color:var(--mu);max-width
 .sw{display:flex;gap:8px;padding:5px;border-radius:99px;border:1px solid var(--line)}
 .sw button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:.25s}
 .sw button[data-t=dark]{background:linear-gradient(135deg,#2a0a7a 50%,#ff6fb5 50%)}
-.sw button[data-t=light]{background:linear-gradient(135deg,#e3f1ff 50%,#0b5fd9 50%)}
-.sw button[data-t=gold]{background:linear-gradient(135deg,#c8102e 50%,#e6b450 50%)}
+.sw button[data-t=teal]{background:linear-gradient(135deg,#050505 50%,#008080 50%)}
 .sw button[aria-pressed=true]{border-color:var(--tx);transform:scale(1.12)}
 .hero{background:radial-gradient(60% 55% at 85% 15%,color-mix(in srgb,var(--ac2) 35%,transparent),transparent),radial-gradient(50% 50% at 10% 100%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg)}
 .sec h2:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
@@ -235,8 +232,6 @@ h2{font-size:clamp(30px,5vw,52px);font-weight:800}.sub{color:var(--mu);max-width
 
 /* dark blue gradient theme + gradient accents */
 [data-theme=dark]{--bg:#14003d;--bg2:#2a0a7a;--card:#2e1175;--line:#4d2aa8;--ac:#ff6fb5;--ac2:#8b3dff;--on:#fff;--tx:#f7f2ff;--mu:#bfaeee;--glow:rgba(255,111,181,.5);--grad:linear-gradient(135deg,#8b3dff,#ff5fa8 60%,#ff9a62);--gt:#fff}
-[data-theme=light]{--grad:linear-gradient(135deg,#0b5fd9,#35b6ff);--gt:#fff}
-[data-theme=gold]{--grad:linear-gradient(135deg,#f3cd7a,#d9992a);--gt:#1a0709}
 [data-theme=dark] body{background:linear-gradient(180deg,#10002e 0%,#2a0a7a 28%,#3a0fa8 52%,#1d0560 76%,#10002e 100%)}
 [data-theme=dark] .hero{background:radial-gradient(60% 55% at 85% 15%,#ff6fb552,transparent),radial-gradient(50% 50% at 10% 100%,#ff9a6230,transparent),linear-gradient(160deg,#10002e,#35098f 60%,#5a14d6)}
 [data-theme=dark] :is(.focus,.foot){background:linear-gradient(135deg,#1d0560,#4a14b8 55%,#2f0a85)}
@@ -382,3 +377,20 @@ a.ci:hover h3{color:#1b3a8a}
 .cp-open{display:flex;flex-direction:column;gap:6px;flex:1;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .cp-open h4{margin-bottom:12px}
 .cp-card.cp-img .cl-act{margin-top:auto}
+
+/* teal theme: #008080 accent, #050505 surfaces, #DDDBCB text */
+[data-theme=teal]{--bg:#050505;--bg2:#050505;--card:#050505;--line:rgba(0,128,128,.6);--tx:#DDDBCB;--mu:rgba(221,219,203,.72);--ac:#008080;--ac2:#DDDBCB;--on:#050505;--glow:rgba(0,128,128,.55);--grad:#008080;--gt:#050505}
+[data-theme=teal] body{background:#050505}
+[data-theme=teal] .hero{background:#050505}
+[data-theme=teal] :is(.focus,.foot){background:#050505}
+[data-theme=teal] :is(.pc,.rc,.panel,.card){background:#050505}
+[data-theme=teal] .rc{background:linear-gradient(#008080,#008080) left/4px 100% no-repeat,#050505}
+[data-theme=teal] .sec h2:after{background:#008080}
+[data-theme=teal] .sfoot{background:#050505}
+[data-theme=teal] .wp-panel,[data-theme=teal] .wp-c{background:#050505}
+[data-theme=teal] .hero-sky{opacity:.8;background-image:url(images/dubai-skyline-teal.svg)}
+[data-theme=teal] #gb stop:nth-child(1){stop-color:#008080}
+[data-theme=teal] #gb stop:nth-child(2){stop-color:#008080}
+[data-theme=teal] #gb stop:nth-child(3){stop-color:#008080}
+[data-theme=teal] #gd stop:nth-child(1){stop-color:#008080}
+[data-theme=teal] #gd stop:nth-child(2){stop-color:#008080}
